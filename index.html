@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Earth</title>
+
+    <!-- Tailwind and daisy ui cdn -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- css -->
+    <link rel="stylesheet" href="./style.css">
+
+</head>
+
+<body>
+
+
+    <main class="container mx-auto text-center">
+
+        <h2 class="text-[#4ade80] font-bold text-4xl">Choose Your Tree</h2>
+    </main>
+
+
+    <div class="container mx-auto grid grid-cols-4 gap-8">
+        <!-- category -->
+        <div class="bg-white shadow-xl rounded-md col-span-1">
+            <h3 class="font-bold text-2xl">category</h3>
+            <div class="space-y-3 ">
+                <button class="btn btn-primary w-full" id="allTreesBtn"> All Trees </button>
+
+                <!-- category container -->
+                <div id="categoryContainer" class="space-y-3">
+
+                </div>
+            </div>
+        </div>
+
+        <!-- trees -->
+        <div class="col-span-2">
+
+            <div id="loadingSpinner" class="h-[60vh] flex hidden justify-center items-center">
+                <span class="loading loading-spinner loading-xl"></span>
+            </div>
+            <div id="treesContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-6 ">
+
+                <!-- card dynamically added here  -->
+
+
+            </div>
+
+
+            <!-- Open the modal using ID.showModal() method -->
+            <dialog id="tree_details_model" class="modal">
+                <div class="modal-box">
+                    <h3 id="modalTitle" class="text-lg font-bold"></h3>
+                    <img id="modalImage" src="" alt="" class="h-48 w-full object-cover">
+                    <p id="modalDescription"></p>
+                    <p>category <span><div id="modalCategory" class="badge badge-outline badge-success">cage</div></span></p>
+                    <p  class="py-4">Press ESC key or click the button below to close</p>
+                    <p id="modelPrice">$</p>
+                    <div class="modal-action">
+                        <form method="dialog">
+                            <!-- if there is a button in form, it will close the modal -->
+                            <button class="btn">Close</button>
+                        </form>
+                    </div>
+                </div>
+            </dialog>
+
+
+        </div>
+
+        <!-- cart -->
+        <div class=" col-span-1">
+            <h2 class="font-bold text-3xl mb-2">Cart</h2>
+
+            <div class="space-y-4">
+                <div id="cardContainer" class="space-y-4">
+                     
+                </div>
+               
+
+                <div id="emptyCartMessage" class="text-center py-4 ">
+                    <p>Your cart is empty</p>
+                    <p>Add trees to get started</p>
+                </div>
+
+                <!-- Total amoutn -->
+                 <div class="flex justify-between items-center bg-green-50 rounded-lg p-4 my-3">
+                    <span>Total:</span>
+                    <span id="totalPrice"></span>
+                 </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <script src="./script.js"></script>
+
+</body>
+
+</html>
